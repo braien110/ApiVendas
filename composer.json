@@ -1,0 +1,8 @@
+{
+    "autoload": {
+        "psr-4": {"Vendas\\Api\\": "App/"}
+    },
+    "require": {
+        "vlucas/phpdotenv": "^5.8"
+    }
+}
