@@ -13,15 +13,14 @@ class UserModel
         $this->pdo = $pdo;
     }
 
-    public function emailVerify(string $email)
+    public function findByEmail(string $email): ?array
     {
         $sql = "SELECT * FROM usuarios WHERE email = ?";
         $stmt = $this->pdo->prepare($sql);
         $stmt->bindValue(1, $email);
         $stmt->execute();
 
-        $date = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-        return json_encode($date);
+        $user = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $user === false ? null : $user;
     }
 }
