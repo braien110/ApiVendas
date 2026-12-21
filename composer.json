@@ -3,6 +3,7 @@
         "psr-4": {"Vendas\\Api\\": "App/"}
     },
     "require": {
-        "vlucas/phpdotenv": "^5.8"
+        "vlucas/phpdotenv": "^5.8",
+        "firebase/php-jwt": "^7.3"
     }
 }

@@ -1,13 +1,9 @@
 <?php
 
-declare(strict_types=1);
-
-require_once __DIR__ . '/vendor/autoload.php';
-
-$dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
-$dotenv->safeLoad();
-
+require_once __DIR__ . '/bootstrap.php';
 $routes = require __DIR__ . '/Routes/api.php';
+
+
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $key = "$method|$path";

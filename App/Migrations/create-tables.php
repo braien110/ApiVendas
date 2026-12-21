@@ -1,13 +1,17 @@
 <?php
 
 
-require_once __DIR__ . '/../../vendor/autoload.php';
+$projectRoot = dirname(__DIR__, 2);
 
-$dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
+require_once $projectRoot . '/vendor/autoload.php';
+
+$dotenv = Dotenv\Dotenv::createImmutable($projectRoot);
 $dotenv->load();
 
+$databasePath = str_replace('\\', '/', $_ENV['DB_DATABASE']);
+
 $pdo = new PDO(
-    $_ENV['DB_CONNECTION'] . ':' . __DIR__ . '/' . $_ENV['DB_DATABASE']
+    $_ENV['DB_CONNECTION'] . ':' . $projectRoot . '/' . $databasePath
 );
 
 $pdo->exec("CREATE TABLE usuarios (
