@@ -2,7 +2,9 @@
 
 namespace Vendas\Api\Controller;
 
-class Movimentacao
+class Movimentacao implements Controller
 {
-    // TODO: Implement class
+     public function processaRequisicao(): void{
+        
+     }
 }
