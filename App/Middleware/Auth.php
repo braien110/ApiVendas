@@ -18,6 +18,7 @@ class Auth
     {
         $payload = [
             'sub' => (string)$idUser,
+            'jti' => bin2hex(random_bytes(16)),
             'iat' => time(),
             'exp' => time() + 900
         ];
